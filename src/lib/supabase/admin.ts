@@ -1,22 +1,34 @@
 // Supabase Admin Client - Service role operations
 // Only use in server-side code (API routes, cron jobs, etc.)
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-// Admin client with service role key
-export const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-    },
+let cachedAdminClient: SupabaseClient | null = null
+
+/** Returns a lazily initialized Supabase admin client so Next.js build-time module loading never fails if env vars are absent. */
+export function createAdminClient(): SupabaseClient {
+  if (!cachedAdminClient) {
+    cachedAdminClient = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      }
+    )
   }
-)
+  return cachedAdminClient
+}
 
-// Alias for compatibility
-export const createAdminClient = () => supabaseAdmin
+export const supabaseAdmin: SupabaseClient = new Proxy({} as SupabaseClient, {
+  get(_target, prop) {
+    const client = createAdminClient()
+    const value = Reflect.get(client, prop, client)
+    return typeof value === 'function' ? value.bind(client) : value
+  },
+})
 
 // Get user default permissions from owner settings
 export async function getUserDefaultPermissions(): Promise<any> {

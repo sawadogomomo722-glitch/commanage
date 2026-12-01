@@ -1,13 +1,8 @@
 // AI Tools - Functions that the AI can call to perform actions
 
-import { createClient } from '@supabase/supabase-js'
+import { supabaseAdmin } from '@/lib/supabase/admin'
 import { AITool } from '@/lib/ai/providers'
 import { AIContext } from '@/lib/ai/context'
-
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
 
 // Tool definitions
 export const TOOL_DEFINITIONS: Record<string, AITool> = {

@@ -1,12 +1,7 @@
 // Meta Webhook Handlers
 
-import { createClient } from '@supabase/supabase-js'
+import { supabaseAdmin } from '@/lib/supabase/admin'
 import { decrypt } from '@/lib/crypto'
-
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
 
 // Handle Facebook webhook events
 export async function handleFacebookWebhook(change: any, supabase: any) {

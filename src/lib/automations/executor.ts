@@ -1,14 +1,9 @@
 // Automation Executor - Runs automation rules
 
-import { createClient } from '@supabase/supabase-js'
+import { supabaseAdmin } from '@/lib/supabase/admin'
 import { executeTool } from '@/lib/ai/tools'
 import { decrypt } from '@/lib/crypto'
 import { publishToFacebook, publishToInstagram } from '@/lib/meta/publish'
-
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
 
 export interface AutomationRule {
   id: string

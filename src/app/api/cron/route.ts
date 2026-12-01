@@ -1,15 +1,9 @@
-import { createClient } from '@supabase/supabase-js'
+import { supabaseAdmin } from '@/lib/supabase/admin'
 import { NextRequest, NextResponse } from 'next/server'
 import { decrypt } from '@/lib/crypto'
 import { publishToFacebook, publishToInstagram } from '@/lib/meta/publish'
 import { executeAutomation } from '@/lib/automations/executor'
 import { checkAIQuota } from '@/lib/auth'
-
-// Supabase service role client
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
 
 // Verify cron secret
 function verifyCronAuth(request: NextRequest): boolean {
