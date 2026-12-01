@@ -1,0 +1,21 @@
+# Social AI Manager
+User-agent: *
+Allow: /
+
+# Disallow private routes
+Disallow: /dashboard/
+Disallow: /chat/
+Disallow: /facebook/
+Disallow: /instagram/
+Disallow: /posts/
+Disallow: /groups/
+Disallow: /prospects/
+Disallow: /calendar/
+Disallow: /automations/
+Disallow: /statistics/
+Disallow: /settings/
+Disallow: /users/
+Disallow: /auth/
+Disallow: /api/
+
+Sitemap: https://socialaimanager.com/sitemap.xml

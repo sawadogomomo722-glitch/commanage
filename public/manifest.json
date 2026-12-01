@@ -1,0 +1,43 @@
+{
+  "name": "Social AI Manager",
+  "short_name": "Social AI",
+  "description": "Gérez Facebook et Instagram avec l'IA",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1877F2",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity", "social"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Nouvelle publication",
+      "short_name": "Post",
+      "description": "Créer une nouvelle publication",
+      "url": "/posts/new",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Chat IA",
+      "short_name": "Chat",
+      "description": "Ouvrir le chat IA",
+      "url": "/chat",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Calendrier",
+      "short_name": "Calendrier",
+      "description": "Voir le calendrier des publications",
+      "url": "/calendar",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    }
+  ]
+}
